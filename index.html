@@ -932,7 +932,93 @@ details pre{
   #section-bloods > div { padding: 16px 12px !important; }
 }
   </style>
- </head>
+ <style id="CSD_PHONE_REFINEMENTS">
+.mobile-timeline{display:none}
+@media screen and (max-width:768px){
+ #csd{margin:8px auto;padding:0 8px}
+ .csd-card{padding:16px 12px}
+ .csd-mobile-nav{position:sticky;top:0;margin-bottom:12px;background:var(--bg-1);padding:5px 0}
+ .csd-mobile-select{min-height:48px;border-radius:4px}
+ .patient-identification>div>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px!important}
+ .patient-identification>div>div>div:last-child{grid-column:1/-1}
+ .chron-card,.chron-date,.chron-tag,.chron-headline{overflow-wrap:anywhere}
+ .chron-date{min-height:48px;align-items:center}
+ #section-radiology .chron-date .chron-tag{flex-basis:100%;padding:5px 8px}
+ .chron-card [style*="grid-template-columns:repeat(auto-fit"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .chron-card details>summary{min-height:44px;padding:12px 0}
+ .provenance-report{font-family:inherit;font-size:.9rem!important;line-height:1.65;overflow-wrap:anywhere;word-break:normal}
+ .blood-test-grid svg{width:100%;max-width:360px}
+ .swimlane-container .swimlane-viewport{display:none}
+ .mobile-timeline{display:block}
+ .mobile-timeline-list{display:grid;gap:7px}
+ .mobile-timeline-list button{background:#fff;color:var(--ink);border:1px solid var(--border);border-left:5px solid var(--event-accent);padding:10px 12px;min-height:48px;text-align:left;font:inherit;display:block;width:100%;overflow-wrap:anywhere;cursor:pointer}
+ .mobile-timeline-list button[hidden]{display:none}
+ .mobile-timeline-list small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:4px}
+ .mobile-timeline-list strong{font-size:.9rem;line-height:1.4}
+ .mobile-timeline summary{min-height:44px}
+ .mobile-timeline .mobile-note{font-size:.8rem;color:var(--muted);margin:0 0 8px}
+ .swimlane-container .filter-toggle{font-size:.75rem;padding:7px 9px}
+ #section-summary>div{scroll-margin-top:70px}
+ .chron-item{scroll-margin-top:80px}
+}
+@media screen and (max-width:380px){
+ .chron-card [style*="grid-template-columns:repeat(auto-fit"]{grid-template-columns:minmax(0,1fr)!important}
+ .patient-identification>div>div{grid-template-columns:1fr}
+}
+</style>
+<script>
+// Phone timeline uses the same clinical events as the desktop swimlane,
+// without requiring sideways scrolling or hover.
+function initPhoneTimeline(){
+ const root=document.querySelector('.swimlane-container');
+ if(!root)return;
+ const viewport=root.querySelector('.swimlane-viewport');
+ if(!viewport)return;
+ const wrap=document.createElement('div');
+ wrap.className='mobile-timeline';
+ const note=document.createElement('p');note.className='mobile-note';note.textContent='Most recent events first · tap to open the source section';
+ wrap.appendChild(note);
+ const details=document.createElement('details');details.open=true;
+ const heading=document.createElement('summary');heading.textContent='Patient timeline';details.appendChild(heading);
+ const list=document.createElement('div');list.className='mobile-timeline-list';details.appendChild(list);wrap.appendChild(details);
+ const items=Array.from(viewport.querySelectorAll('.timeline-event')).sort((a,b)=>parseFloat(b.style.left)-parseFloat(a.style.left));
+ const labels={diagnosis:'Diagnosis',radiology:'Radiology',pathology:'Pathology',treatment:'Treatment',adjunct:'Adjunct',toxicity:'Side effect',mdt:'MDT',surgery:'Surgery',radiotherapy:'Radiotherapy'};
+ const tabs={diagnosis:'pathology',radiology:'radiology',pathology:'pathology',treatment:'chemotherapy',adjunct:'chemotherapy',toxicity:'side_effects',mdt:'mdt',surgery:'surgery',radiotherapy:'radiotherapy'};
+ items.forEach(event=>{
+  const type=event.dataset.type;
+  const button=document.createElement('button');button.type='button';button.dataset.type=type;
+  button.style.setProperty('--event-accent',event.style.backgroundColor||'#6b7280');
+  const label=document.createElement('small');label.textContent=labels[type]||type;
+  const title=document.createElement('strong');title.textContent=event.title||event.textContent.trim();
+  if(type==='radiology'&&event.title.includes('MRI spine'))title.textContent='MRI spine – MSCC, 18 Nov 2024';
+  if(type==='radiotherapy'&&event.title.includes('Urgent T8'))title.textContent='Urgent T8 MSCC radiotherapy – 19 Nov 2024';
+  button.append(label,title);
+  button.addEventListener('click',()=>{
+   const targetTab=tabs[type];if(!targetTab)return;
+   const section=document.getElementById('section-'+targetTab);
+   if(!section)return;
+   const raw=event.getAttribute('onclick')||'';
+   const iso=raw.match(/\d{4}-\d{2}-\d{2}/);
+   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+   const dateMatch=title.textContent.match(/(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})/);
+   let dateKey=iso?iso[0]:null;
+   if(!dateKey&&dateMatch){const month=months.findIndex(m=>m.toLowerCase().startsWith(dateMatch[2].toLowerCase()));if(month>=0)dateKey=dateMatch[3]+'-'+String(month+1).padStart(2,'0')+'-'+dateMatch[1].padStart(2,'0');}
+   let target=dateKey?section.querySelector('.chron-item[data-scan-date="'+dateKey+'"]'):null;
+   if(!target&&dateKey){const parts=dateKey.split('-');const day=Number(parts[2]);const month=months[Number(parts[1])-1];const year=parts[0];target=Array.from(section.querySelectorAll('.chron-item')).find(item=>{const d=item.querySelector('.chron-date');return d&&d.textContent.trim().match(new RegExp('^0?'+day+'\\s+'+month+'\\s+'+year+'\\b'));});}
+   // Component drug events may not have their own report: open the treatment tab rather than an unrelated record.
+   showDataSource(targetTab);
+   if(target){target.classList.add('expanded');const toggle=target.querySelector('.chron-date');if(toggle)toggle.setAttribute('aria-expanded','true');requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'smooth'}));}
+  });
+  list.appendChild(button);
+ });
+ viewport.insertAdjacentElement('afterend',wrap);
+ root.querySelectorAll('.filter-toggle').forEach(filter=>filter.addEventListener('click',()=>{
+  list.querySelectorAll('button[data-type="'+filter.dataset.type+'"]').forEach(b=>b.hidden=!filter.classList.contains('active'));
+ }));
+}
+document.addEventListener('DOMContentLoaded',initPhoneTimeline);
+</script>
+</head>
  <body>
   <div id="csd">
    <div class="csd-header">
