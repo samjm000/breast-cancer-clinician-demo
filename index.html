@@ -42,13 +42,7 @@ function initCollapsibleChron() {
         // Keep the report type or MDT meeting type visible when collapsed.
         // The existing chron-tag already contains the specimen / meeting label.
       } else if (id === 'radiology') {
-        // Show the scan status (e.g. STABLE) in the date bar, keeping its colours
-        var status = card.querySelector(':scope > div > span');
-        if (status) {
-          var badge = status.cloneNode(true);
-          badge.classList.add('chron-status');
-          date.appendChild(badge);
-        }
+        // Keep modality and study description visible without classification.
       } else {
         // Treatments & side effects: show just the entry title next to the date
         var title = card.querySelector('.chron-title');
@@ -1048,7 +1042,7 @@ details pre{
       </h2>
       <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #3B82F6; padding: 20px 24px;">
        <p style="line-height: 1.8; margin: 0; font-size: 1.05rem; font-weight: 500; color: #334155;">
-        Patient initially diagnosed in March 2021 with ER+/PR+/HER2- invasive ductal carcinoma (T2N1M0), treated with curative-intent wide local excision, adjuvant ddAC-T chemotherapy, and adjuvant letrozole. Metastatic recurrence involving liver and bone was confirmed in August 2023. First-line palliative weekly paclitaxel was commenced and later dose-reduced due to peripheral neuropathy and neutropenia. The patient subsequently transitioned to second-line palliative systemic therapy with ribociclib and fulvestrant, which remains the current treatment. Most recent imaging demonstrates stable metastatic disease. Ongoing toxicities include Grade 3 neutropenia and Grade 2 fatigue.
+        Patient initially diagnosed in March 2021 with ER+/PR+/HER2- invasive ductal carcinoma (pT2 pN1mi cM0), treated with curative-intent wide local excision, adjuvant ddAC-T chemotherapy, and adjuvant letrozole. Metastatic recurrence involving liver and bone was confirmed in August 2023. First-line palliative weekly paclitaxel was commenced and later dose-reduced due to peripheral neuropathy and neutropenia. The patient subsequently transitioned to second-line palliative systemic therapy with ribociclib and fulvestrant, which remains the current treatment. The 05 December 2024 radiologist reported no significant interval change in hepatic, pulmonary or osseous lesions. Ongoing toxicities include Grade 3 neutropenia and Grade 2 fatigue.
        </p>
       </div>
      </div>
@@ -1059,7 +1053,7 @@ details pre{
        </span>
        Key Clinical Information
       </h2>
-      <div class="clinical-kpi-strip">
+      <div class="clinical-kpi-strip"><div class="clinical-kpi-card" style="--kpi-accent:#0e7490"><div class="kpi-label">Latest ECOG performance status</div><div class="kpi-value">1</div><div class="kpi-sub">Chemocare · 04 November 2024<br>Historical assessment; current PS not confirmed</div></div>
        <div class="clinical-kpi-card" style="--kpi-accent: #ec4899;">
         <div class="kpi-label">
          Diagnosis &amp; Stage
@@ -1068,7 +1062,7 @@ details pre{
          Metastatic ER+/PR+/HER2- invasive ductal carcinoma
         </div>
         <div class="kpi-sub">
-         Sites: Liver, Bone<br/>
+         Sites: Liver, Bone; suspected lung metastases<br/>
          Initially diagnosed 15 March 2021
         </div>
        </div>
@@ -1080,15 +1074,15 @@ details pre{
          ER+/PR+/HER2-
         </div>
         <div class="kpi-sub">
-         Ki67: 38%
+         Ki67: 38% · latest HER2 IHC 1+ (HER2-low)
         </div>
        </div>
-       <div class="clinical-kpi-card status-good">
+       <div class="clinical-kpi-card" style="--kpi-accent: #64748b;">
         <div class="kpi-label">
-         Disease Status
+         Latest reported imaging assessment
         </div>
         <div class="kpi-value">
-         Stable disease
+         No significant interval change
         </div>
         <div class="kpi-sub" title="Sites: Bone, Liver, Lung">
          Sites: Bone, Liver, Lung
@@ -1122,11 +1116,7 @@ details pre{
           View All →
          </a>
         </h3>
-        <div style="margin-bottom: 12px;">
-         <span style="background: #C8E6C9; color: #2E7D32; padding: 4px 10px; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; border: 1px solid #81C784;">
-          Stable
-         </span>
-        </div>
+        <div style="margin-bottom:12px;">Radiologist: no significant interval change</div>
         <div style="font-size: 0.85rem; color: #475569; margin-bottom: 6px;">
          <strong>
           CT Chest/Abdomen/Pelvis - restaging after starting CDK4/6 inhibitor
@@ -1474,7 +1464,7 @@ details pre{
               </div>
              </div>
             </div>
-            <div class="timeline-event status-progressive" data-type="radiology" onclick="showEventDetails('radiology', 3, '2023-08-10')" style="left: 1263.8610554442218px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - symptomatic (right upper quadrant pain) - 10 Aug 2023">
+            <div class="timeline-event" data-type="radiology" onclick="showEventDetails('radiology', 3, '2023-08-10')" style="left: 1263.8610554442218px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - symptomatic (right upper quadrant pain) - 10 Aug 2023">
              <span class="event-title">
               CT Chest/Abdomen/Pelvis -...
              </span>
@@ -1490,7 +1480,7 @@ details pre{
               </div>
              </div>
             </div>
-            <div class="timeline-event status-stable" data-type="radiology" onclick="showEventDetails('radiology', 4, '2023-11-15')" style="left: 1393.4535738142954px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - restaging after 2 cycles chemotherapy - 15 Nov 2023">
+            <div class="timeline-event" data-type="radiology" onclick="showEventDetails('radiology', 4, '2023-11-15')" style="left: 1393.4535738142954px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - restaging after 2 cycles chemotherapy - 15 Nov 2023">
              <span class="event-title">
               CT Chest/Abdomen/Pelvis -...
              </span>
@@ -1506,7 +1496,7 @@ details pre{
               </div>
              </div>
             </div>
-            <div class="timeline-event status-stable" data-type="radiology" onclick="showEventDetails('radiology', 5, '2024-02-20')" style="left: 1523.0460921843687px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - restaging after 6 cycles chemotherapy - 20 Feb 2024">
+            <div class="timeline-event" data-type="radiology" onclick="showEventDetails('radiology', 5, '2024-02-20')" style="left: 1523.0460921843687px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - restaging after 6 cycles chemotherapy - 20 Feb 2024">
              <span class="event-title">
               CT Chest/Abdomen/Pelvis -...
              </span>
@@ -1522,7 +1512,7 @@ details pre{
               </div>
              </div>
             </div>
-            <div class="timeline-event status-stable" data-type="radiology" onclick="showEventDetails('radiology', 6, '2024-06-18')" style="left: 1682.0307281229125px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - surveillance on endocrine therapy - 18 Jun 2024">
+            <div class="timeline-event" data-type="radiology" onclick="showEventDetails('radiology', 6, '2024-06-18')" style="left: 1682.0307281229125px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - surveillance on endocrine therapy - 18 Jun 2024">
              <span class="event-title">
               CT Chest/Abdomen/Pelvis -...
              </span>
@@ -1538,7 +1528,7 @@ details pre{
               </div>
              </div>
             </div>
-            <div class="timeline-event status-progressive" data-type="radiology" onclick="showEventDetails('radiology', 7, '2024-10-22')" style="left: 1850.367401469606px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - surveillance - 22 Oct 2024">
+            <div class="timeline-event" data-type="radiology" onclick="showEventDetails('radiology', 7, '2024-10-22')" style="left: 1850.367401469606px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - surveillance - 22 Oct 2024">
              <span class="event-title">
               CT Chest/Abdomen/Pelvis -...
              </span>
@@ -1554,7 +1544,7 @@ details pre{
               </div>
              </div>
             </div>
-            <div class="timeline-event status-stable" data-type="radiology" onclick="showEventDetails('radiology', 8, '2024-12-05')" style="left: 1909.1516366065466px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - restaging after starting CDK4/6 inhibitor - 05 Dec 2024">
+            <div class="timeline-event" data-type="radiology" onclick="showEventDetails('radiology', 8, '2024-12-05')" style="left: 1909.1516366065466px; background: #6ba3c7;" title="CT Chest/Abdomen/Pelvis - restaging after starting CDK4/6 inhibitor - 05 Dec 2024">
              <span class="event-title">
               CT Chest/Abdomen/Pelvis -...
              </span>
@@ -2117,50 +2107,9 @@ details pre{
        The most recent scan results show stable disease in the known metastatic sites. These results should be reviewed alongside the original radiology reports and discussed with the clinical team.
       </p>
      </div>
-     <div style="display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; padding: 12px; background: #f9fafb; border: 1px solid #e5e7eb;">
-      <span style="font-weight: 600; color: #6b7280; font-size: 0.85rem;">
-       STATUS KEY:
-      </span>
-      <span style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
-       <span style="background: #E1BEE7; color: #6A1B9A; padding: 2px 8px; font-weight: 600; border: 1px solid #BA68C8; text-transform: uppercase;">
-        Baseline / cancer present
-       </span>
-       Cancer present at diagnosis
-      </span>
-      <span style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
-       <span style="background: #FFCDD2; color: #B71C1C; padding: 2px 8px; font-weight: 600; border: 1px solid #E57373; text-transform: uppercase;">
-        Progression
-       </span>
-       Disease worsening
-      </span>
-      <span style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
-       <span style="background: #BBDEFB; color: #1565C0; padding: 2px 8px; font-weight: 600; border: 1px solid #64B5F6; text-transform: uppercase;">
-        Response
-       </span>
-       Improvement
-      </span>
-      <span style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
-       <span style="background: #C8E6C9; color: #2E7D32; padding: 2px 8px; font-weight: 600; border: 1px solid #81C784; text-transform: uppercase;">
-        Stable
-       </span>
-       No change
-      </span>
-      <span style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
-       <span style="background: #B2DFDB; color: #00695C; padding: 2px 8px; font-weight: 600; border: 1px solid #4DB6AC; text-transform: uppercase;">
-        No active cancer
-       </span>
-       No evidence of cancer
-      </span>
-      <span style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
-       <span style="background: #FFECB3; color: #B45309; padding: 2px 8px; font-weight: 600; border: 1px solid #FFB74D; text-transform: uppercase;">
-        Indeterminate
-       </span>
-       Uncertain significance
-      </span>
-     </div>
      <div class="csd-chron" data-chron-order="desc">
       <div class="chron-item" data-scan-date="2024-12-05">
-       <div aria-hidden="true" class="chron-dot" style="background: #81C784;">
+       <div aria-hidden="true" class="chron-dot">
        </div>
        <div class="chron-date">
         05 December 2024
@@ -2168,72 +2117,14 @@ details pre{
          CT Chest/Abdomen/Pelvis - restaging after starting CDK4/6 inhibitor
         </span>
        </div>
-       <div class="chron-card" style="border-left: 4px solid #81C784; background: linear-gradient(90deg, #F1F8E9 0%, white 10%);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-         <span style="background: #C8E6C9; color: #2E7D32; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border: 1px solid #81C784;">
-          Stable
-         </span>
-         <h3 class="chron-title" style="margin: 0;">
-          CT Chest/Abdomen/Pelvis - restaging after starting CDK4/6 inhibitor
-         </h3>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Liver
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Early response. Target lesion segment VI stable at 2.4cm. New lesion segment III stable.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Lung
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Pulmonary nodules stable (8mm, 6mm).
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Bone
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Bone metastases stable.
-           </div>
-          </div>
-         </div>
-        </div>
-        <details style="margin-top:12px;">
-         <summary>
-          View Original Report
-         </summary>
-         <pre>CLINICAL INDICATION: Metastatic breast cancer, restaging 6 weeks after starting ribociclib + fulvestrant.
+       <div class="chron-card"><h3 class="chron-title">CT Chest/Abdomen/Pelvis - restaging after starting CDK4/6 inhibitor</h3><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Study context</strong><br>CLINICAL INDICATION: Metastatic breast cancer, restaging 6 weeks after starting ribociclib + fulvestrant.<br><br>TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.<br><br>COMPARISON: CT 22/10/2024</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Extracted findings</strong><br>LIVER: No significant interval change.<br>- Target lesion segment VI: 2.4cm (stable)<br>- Segment III lesion: 1.8cm (stable)<br>- No new lesions<br><br>LUNGS: Pulmonary nodules stable:<br>- Right lower lobe: 8mm (stable)<br>- Right lower lobe: 6mm (stable)<br><br>PLEURA: Right pleural effusion resolved following drainage. No ascites.<br><br>BONES: Known metastases stable.</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Radiologist's reported impression</strong><br>No significant interval change in hepatic, pulmonary or osseous lesions.</div><details><summary>View Original Report · synthetic source evidence</summary><pre>CLINICAL INDICATION: Metastatic breast cancer, restaging 6 weeks after starting ribociclib + fulvestrant.
+
+TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.
 
 COMPARISON: CT 22/10/2024
 
 FINDINGS:
-LIVER: Stable disease, no further progression.
+LIVER: No significant interval change.
 - Target lesion segment VI: 2.4cm (stable)
 - Segment III lesion: 1.8cm (stable)
 - No new lesions
@@ -2242,16 +2133,18 @@ LUNGS: Pulmonary nodules stable:
 - Right lower lobe: 8mm (stable)
 - Right lower lobe: 6mm (stable)
 
+PLEURA: Right pleural effusion resolved following drainage. No ascites.
+
 BONES: Known metastases stable.
 
-IMPRESSION: STABLE DISEASE on ribociclib + fulvestrant. Early treatment effect. Continue current therapy with repeat imaging in 8-12 weeks.</pre>
+IMPRESSION: No significant interval change in hepatic, pulmonary or osseous lesions. </pre>
         </details>
        </div>
       </div>
       <div class="chron-divider">
       </div>
       <div class="chron-item" data-scan-date="2024-10-22">
-       <div aria-hidden="true" class="chron-dot" style="background: #E57373;">
+       <div aria-hidden="true" class="chron-dot">
        </div>
        <div class="chron-date">
         22 October 2024
@@ -2259,67 +2152,9 @@ IMPRESSION: STABLE DISEASE on ribociclib + fulvestrant. Early treatment effect. 
          CT Chest/Abdomen/Pelvis - surveillance
         </span>
        </div>
-       <div class="chron-card" style="border-left: 4px solid #E57373; background: linear-gradient(90deg, #FEF2F2 0%, white 10%);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-         <span style="background: #FFCDD2; color: #B71C1C; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border: 1px solid #E57373;">
-          Progression
-         </span>
-         <h3 class="chron-title" style="margin: 0;">
-          CT Chest/Abdomen/Pelvis - surveillance
-         </h3>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #FEF2F2; border-left: 3px solid #E57373;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #FFCDD2; color: #B71C1C; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #E57373;">
-            Progression
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #B71C1C; margin-bottom: 4px;">
-            Liver
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            PROGRESSIVE DISEASE. Target lesion segment VI increased 1.6cm → 2.4cm. New lesion segment III 1.8cm.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #FEF2F2; border-left: 3px solid #E57373;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #FFCDD2; color: #B71C1C; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #E57373;">
-            Progression
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #B71C1C; margin-bottom: 4px;">
-            Lung
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            NEW: Two pulmonary nodules right lower lobe (8mm, 6mm), suspicious for metastases.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Bone
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Bone metastases stable.
-           </div>
-          </div>
-         </div>
-        </div>
-        <details style="margin-top:12px;">
-         <summary>
-          View Original Report
-         </summary>
-         <pre>CLINICAL INDICATION: Metastatic breast cancer, routine surveillance. Rising CA15-3.
+       <div class="chron-card"><h3 class="chron-title">CT Chest/Abdomen/Pelvis - surveillance</h3><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Study context</strong><br>CLINICAL INDICATION: Metastatic breast cancer, routine surveillance. Rising CA15-3.<br><br>TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.<br><br>COMPARISON: CT 18/06/2024</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Extracted findings</strong><br>LIVER: DISEASE PROGRESSION.<br>- Target lesion segment VI: 2.4cm (previously 1.6cm) - 50% increase<br>- NEW lesion segment III: 1.8cm<br>- Other known lesions stable to slightly increased<br><br>LUNGS: New findings:<br>- Right lower lobe nodule 8mm (new)<br>- Right lower lobe nodule 6mm (new)<br>Suspicious for pulmonary metastases.<br><br>PLEURA: Moderate right pleural effusion. Small-volume ascites.<br><br>BONES: Known metastases stable.</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Radiologist's reported impression</strong><br>PROGRESSIVE DISEASE on endocrine therapy. New hepatic and pulmonary metastases.</div><details><summary>View Original Report · synthetic source evidence</summary><pre>CLINICAL INDICATION: Metastatic breast cancer, routine surveillance. Rising CA15-3.
+
+TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.
 
 COMPARISON: CT 18/06/2024
 
@@ -2329,21 +2164,23 @@ LIVER: DISEASE PROGRESSION.
 - NEW lesion segment III: 1.8cm
 - Other known lesions stable to slightly increased
 
-LUNGS: NEW findings:
+LUNGS: New findings:
 - Right lower lobe nodule 8mm (new)
 - Right lower lobe nodule 6mm (new)
 Suspicious for pulmonary metastases.
 
+PLEURA: Moderate right pleural effusion. Small-volume ascites.
+
 BONES: Known metastases stable.
 
-IMPRESSION: PROGRESSIVE DISEASE on endocrine therapy. New hepatic and pulmonary metastases. Recommend change of systemic therapy.</pre>
+IMPRESSION: PROGRESSIVE DISEASE on endocrine therapy. New hepatic and pulmonary metastases. </pre>
         </details>
        </div>
       </div>
       <div class="chron-divider">
       </div>
       <div class="chron-item" data-scan-date="2024-06-18">
-       <div aria-hidden="true" class="chron-dot" style="background: #81C784;">
+       <div aria-hidden="true" class="chron-dot">
        </div>
        <div class="chron-date">
         18 June 2024
@@ -2351,52 +2188,9 @@ IMPRESSION: PROGRESSIVE DISEASE on endocrine therapy. New hepatic and pulmonary 
          CT Chest/Abdomen/Pelvis - surveillance on endocrine therapy
         </span>
        </div>
-       <div class="chron-card" style="border-left: 4px solid #81C784; background: linear-gradient(90deg, #F1F8E9 0%, white 10%);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-         <span style="background: #C8E6C9; color: #2E7D32; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border: 1px solid #81C784;">
-          Stable
-         </span>
-         <h3 class="chron-title" style="margin: 0;">
-          CT Chest/Abdomen/Pelvis - surveillance on endocrine therapy
-         </h3>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Liver
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Hepatic metastases stable on letrozole. Target lesion unchanged at 1.6cm.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Bone
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Bone metastases stable.
-           </div>
-          </div>
-         </div>
-        </div>
-        <details style="margin-top:12px;">
-         <summary>
-          View Original Report
-         </summary>
-         <pre>CLINICAL INDICATION: Metastatic breast cancer on maintenance letrozole, 3-month surveillance.
+       <div class="chron-card"><h3 class="chron-title">CT Chest/Abdomen/Pelvis - surveillance on endocrine therapy</h3><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Study context</strong><br>CLINICAL INDICATION: Metastatic breast cancer on maintenance letrozole, 3-month surveillance.<br><br>TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.<br><br>COMPARISON: CT 20/02/2024</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Extracted findings</strong><br>LIVER: Stable disease.<br>- Target lesion segment VI: 1.6cm (unchanged)<br>- Other lesions stable<br>- No new lesions<br><br>BONES: Known metastases stable.<br><br>LUNGS: Clear.</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Radiologist's reported impression</strong><br>STABLE DISEASE on endocrine maintenance.</div><details><summary>View Original Report · synthetic source evidence</summary><pre>CLINICAL INDICATION: Metastatic breast cancer on maintenance letrozole, 3-month surveillance.
+
+TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.
 
 COMPARISON: CT 20/02/2024
 
@@ -2410,14 +2204,14 @@ BONES: Known metastases stable.
 
 LUNGS: Clear.
 
-IMPRESSION: STABLE DISEASE on endocrine maintenance. Continue current therapy.</pre>
+IMPRESSION: STABLE DISEASE on endocrine maintenance. </pre>
         </details>
        </div>
       </div>
       <div class="chron-divider">
       </div>
       <div class="chron-item" data-scan-date="2024-02-20">
-       <div aria-hidden="true" class="chron-dot" style="background: #81C784;">
+       <div aria-hidden="true" class="chron-dot">
        </div>
        <div class="chron-date">
         20 February 2024
@@ -2425,52 +2219,9 @@ IMPRESSION: STABLE DISEASE on endocrine maintenance. Continue current therapy.</
          CT Chest/Abdomen/Pelvis - restaging after 6 cycles chemotherapy
         </span>
        </div>
-       <div class="chron-card" style="border-left: 4px solid #81C784; background: linear-gradient(90deg, #F1F8E9 0%, white 10%);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-         <span style="background: #C8E6C9; color: #2E7D32; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border: 1px solid #81C784;">
-          Stable
-         </span>
-         <h3 class="chron-title" style="margin: 0;">
-          CT Chest/Abdomen/Pelvis - restaging after 6 cycles chemotherapy
-         </h3>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Liver
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Continued response. Target lesion segment VI now 1.6cm (nadir). Disease control achieved.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Bone
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Bone metastases stable with sclerotic healing.
-           </div>
-          </div>
-         </div>
-        </div>
-        <details style="margin-top:12px;">
-         <summary>
-          View Original Report
-         </summary>
-         <pre>CLINICAL INDICATION: Metastatic breast cancer, restaging after completing 6 cycles paclitaxel.
+       <div class="chron-card"><h3 class="chron-title">CT Chest/Abdomen/Pelvis - restaging after 6 cycles chemotherapy</h3><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Study context</strong><br>CLINICAL INDICATION: Metastatic breast cancer, restaging after completing 6 cycles paclitaxel.<br><br>TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.<br><br>COMPARISON: CT 15/11/2023</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Extracted findings</strong><br>LIVER: Continued favourable response.<br>- Target lesion segment VI: 1.6cm (previously 2.0cm, baseline 2.8cm) - 43% overall reduction<br>- Other lesions stable or further reduced<br>- No new lesions<br><br>BONES: Known metastases T10, right iliac bone showing sclerotic healing. No new lesions.<br><br>LUNGS: Clear.</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Radiologist's reported impression</strong><br>CONTINUED PARTIAL RESPONSE. Best response achieved.</div><details><summary>View Original Report · synthetic source evidence</summary><pre>CLINICAL INDICATION: Metastatic breast cancer, restaging after completing 6 cycles paclitaxel.
+
+TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.
 
 COMPARISON: CT 15/11/2023
 
@@ -2484,14 +2235,14 @@ BONES: Known metastases T10, right iliac bone showing sclerotic healing. No new 
 
 LUNGS: Clear.
 
-IMPRESSION: CONTINUED PARTIAL RESPONSE. Best response achieved. Recommend switch to maintenance endocrine therapy.</pre>
+IMPRESSION: CONTINUED PARTIAL RESPONSE. Best response achieved. </pre>
         </details>
        </div>
       </div>
       <div class="chron-divider">
       </div>
       <div class="chron-item" data-scan-date="2023-11-15">
-       <div aria-hidden="true" class="chron-dot" style="background: #64B5F6;">
+       <div aria-hidden="true" class="chron-dot">
        </div>
        <div class="chron-date">
         15 November 2023
@@ -2499,52 +2250,9 @@ IMPRESSION: CONTINUED PARTIAL RESPONSE. Best response achieved. Recommend switch
          CT Chest/Abdomen/Pelvis - restaging after 2 cycles chemotherapy
         </span>
        </div>
-       <div class="chron-card" style="border-left: 4px solid #64B5F6; background: linear-gradient(90deg, #E3F2FD 0%, white 10%);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-         <span style="background: #BBDEFB; color: #1565C0; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border: 1px solid #64B5F6;">
-          Response
-         </span>
-         <h3 class="chron-title" style="margin: 0;">
-          CT Chest/Abdomen/Pelvis - restaging after 2 cycles chemotherapy
-         </h3>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #E3F2FD; border-left: 3px solid #64B5F6;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #BBDEFB; color: #1565C0; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #64B5F6;">
-            Response
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #1565C0; margin-bottom: 4px;">
-            Liver
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Partial response. Target lesion segment VI reduced 2.8cm → 2.0cm. Other lesions reduced or stable.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Bone
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Bone metastases stable. No new lesions.
-           </div>
-          </div>
-         </div>
-        </div>
-        <details style="margin-top:12px;">
-         <summary>
-          View Original Report
-         </summary>
-         <pre>CLINICAL INDICATION: Metastatic breast cancer, restaging after 2 cycles paclitaxel.
+       <div class="chron-card"><h3 class="chron-title">CT Chest/Abdomen/Pelvis - restaging after 2 cycles chemotherapy</h3><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Study context</strong><br>CLINICAL INDICATION: Metastatic breast cancer, restaging after 2 cycles paclitaxel.<br><br>TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.<br><br>COMPARISON: CT 10/08/2023</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Extracted findings</strong><br>LIVER: Favourable response to treatment.<br>- Target lesion segment VI: 2.0cm (previously 2.8cm) - 29% reduction<br>- Segment VII: 1.8cm (previously 2.1cm)<br>- Segment IVa: 1.2cm (previously 1.5cm)<br>- Smaller lesions stable or reduced<br><br>BONES: Sclerotic lesions T10 and right iliac bone stable. Increasing sclerosis may represent treatment response.<br><br>LUNGS: Clear.</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Radiologist's reported impression</strong><br>Interval reduction in hepatic metastases.</div><details><summary>View Original Report · synthetic source evidence</summary><pre>CLINICAL INDICATION: Metastatic breast cancer, restaging after 2 cycles paclitaxel.
+
+TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.
 
 COMPARISON: CT 10/08/2023
 
@@ -2559,14 +2267,14 @@ BONES: Sclerotic lesions T10 and right iliac bone stable. Increasing sclerosis m
 
 LUNGS: Clear.
 
-IMPRESSION: PARTIAL RESPONSE to chemotherapy by RECIST 1.1 criteria. Continue current treatment.</pre>
+IMPRESSION: Interval reduction in hepatic metastases. </pre>
         </details>
        </div>
       </div>
       <div class="chron-divider">
       </div>
       <div class="chron-item" data-scan-date="2023-08-10">
-       <div aria-hidden="true" class="chron-dot" style="background: #E57373;">
+       <div aria-hidden="true" class="chron-dot">
        </div>
        <div class="chron-date">
         10 August 2023
@@ -2574,67 +2282,9 @@ IMPRESSION: PARTIAL RESPONSE to chemotherapy by RECIST 1.1 criteria. Continue cu
          CT Chest/Abdomen/Pelvis - symptomatic (right upper quadrant pain)
         </span>
        </div>
-       <div class="chron-card" style="border-left: 4px solid #E57373; background: linear-gradient(90deg, #FEF2F2 0%, white 10%);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-         <span style="background: #FFCDD2; color: #B71C1C; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border: 1px solid #E57373;">
-          Progression
-         </span>
-         <h3 class="chron-title" style="margin: 0;">
-          CT Chest/Abdomen/Pelvis - symptomatic (right upper quadrant pain)
-         </h3>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #FEF2F2; border-left: 3px solid #E57373;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #FFCDD2; color: #B71C1C; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #E57373;">
-            Progression
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #B71C1C; margin-bottom: 4px;">
-            Liver
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            NEW: Multiple hepatic metastases. Largest segment VI 2.8cm, segment VII 2.1cm, segment IVa 1.5cm. Innumerable smaller lesions throughout both lobes.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #FEF2F2; border-left: 3px solid #E57373;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #FFCDD2; color: #B71C1C; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #E57373;">
-            Progression
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #B71C1C; margin-bottom: 4px;">
-            Bone
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            NEW: Sclerotic metastasis T10 vertebral body. Suspicious lesion right iliac bone.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F1F8E9; border-left: 3px solid #81C784;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #C8E6C9; color: #2E7D32; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #81C784;">
-            Stable
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #2E7D32; margin-bottom: 4px;">
-            Lung
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Lungs clear. No pulmonary metastases.
-           </div>
-          </div>
-         </div>
-        </div>
-        <details style="margin-top:12px;">
-         <summary>
-          View Original Report
-         </summary>
-         <pre>CLINICAL INDICATION: Previous breast cancer. New right upper quadrant pain, rising CA15-3.
+       <div class="chron-card"><h3 class="chron-title">CT Chest/Abdomen/Pelvis - symptomatic (right upper quadrant pain)</h3><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Study context</strong><br>CLINICAL INDICATION: Previous breast cancer. New right upper quadrant pain, rising CA15-3.<br><br>TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.<br><br>COMPARISON: CT 20/09/2022</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Extracted findings</strong><br>CHEST: Lungs clear. No pulmonary nodules. Post-surgical changes left breast stable.<br><br>ABDOMEN: LIVER - SIGNIFICANT INTERVAL CHANGE. Multiple new hypodense lesions consistent with metastases:<br>- Segment VI: 2.8cm (target lesion)<br>- Segment VII: 2.1cm<br>- Segment IVa: 1.5cm<br>- Multiple smaller lesions both lobes (&gt;10 total)<br>No biliary dilatation. Portal vein patent.<br><br>BONES: NEW sclerotic lesion T10 vertebral body, 15mm, consistent with metastasis. Suspicious lesion right iliac bone 12mm.</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Radiologist's reported impression</strong><br>1. NEW extensive hepatic metastases - appearances consistent with recurrence<br>2. NEW bone metastases (spine, pelvis)<br>3. Recommend liver biopsy to confirm and assess receptor status</div><details><summary>View Original Report · synthetic source evidence</summary><pre>CLINICAL INDICATION: Previous breast cancer. New right upper quadrant pain, rising CA15-3.
+
+TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.
 
 COMPARISON: CT 20/09/2022
 
@@ -2651,7 +2301,7 @@ No biliary dilatation. Portal vein patent.
 BONES: NEW sclerotic lesion T10 vertebral body, 15mm, consistent with metastasis. Suspicious lesion right iliac bone 12mm.
 
 IMPRESSION:
-1. NEW extensive hepatic metastases - disease recurrence confirmed
+1. NEW extensive hepatic metastases - appearances consistent with recurrence
 2. NEW bone metastases (spine, pelvis)
 3. Recommend liver biopsy to confirm and assess receptor status</pre>
         </details>
@@ -2660,7 +2310,7 @@ IMPRESSION:
       <div class="chron-divider">
       </div>
       <div class="chron-item" data-scan-date="2022-09-20">
-       <div aria-hidden="true" class="chron-dot" style="background: #4DB6AC;">
+       <div aria-hidden="true" class="chron-dot">
        </div>
        <div class="chron-date">
         20 September 2022
@@ -2668,52 +2318,9 @@ IMPRESSION:
          CT Chest/Abdomen/Pelvis - annual surveillance
         </span>
        </div>
-       <div class="chron-card" style="border-left: 4px solid #4DB6AC; background: linear-gradient(90deg, #E0F2F1 0%, white 10%);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-         <span style="background: #B2DFDB; color: #00695C; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border: 1px solid #4DB6AC;">
-          No active cancer
-         </span>
-         <h3 class="chron-title" style="margin: 0;">
-          CT Chest/Abdomen/Pelvis - annual surveillance
-         </h3>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #E0F2F1; border-left: 3px solid #4DB6AC;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #B2DFDB; color: #00695C; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #4DB6AC;">
-            No active cancer
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #00695C; margin-bottom: 4px;">
-            Chest
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            No pulmonary metastases. Post-surgical changes stable.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #E0F2F1; border-left: 3px solid #4DB6AC;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #B2DFDB; color: #00695C; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #4DB6AC;">
-            No active cancer
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #00695C; margin-bottom: 4px;">
-            Abdomen
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            No hepatic metastases. No abdominal lymphadenopathy.
-           </div>
-          </div>
-         </div>
-        </div>
-        <details style="margin-top:12px;">
-         <summary>
-          View Original Report
-         </summary>
-         <pre>CLINICAL INDICATION: Breast cancer surveillance, 18 months post-treatment.
+       <div class="chron-card"><h3 class="chron-title">CT Chest/Abdomen/Pelvis - annual surveillance</h3><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Study context</strong><br>CLINICAL INDICATION: Breast cancer surveillance, 18 months post-treatment.<br><br>TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.<br><br>COMPARISON: CT 15/09/2021</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Extracted findings</strong><br>- Post-surgical changes left breast stable<br>- Lungs clear, no nodules<br>- Liver unremarkable, benign cyst stable<br>- No bone metastases</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Radiologist's reported impression</strong><br>No evidence of disease recurrence.</div><details><summary>View Original Report · synthetic source evidence</summary><pre>CLINICAL INDICATION: Breast cancer surveillance, 18 months post-treatment.
+
+TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.
 
 COMPARISON: CT 15/09/2021
 
@@ -2723,14 +2330,14 @@ FINDINGS:
 - Liver unremarkable, benign cyst stable
 - No bone metastases
 
-IMPRESSION: No evidence of disease recurrence. Continue routine surveillance.</pre>
+IMPRESSION: No evidence of disease recurrence. </pre>
         </details>
        </div>
       </div>
       <div class="chron-divider">
       </div>
       <div class="chron-item" data-scan-date="2021-09-15">
-       <div aria-hidden="true" class="chron-dot" style="background: #4DB6AC;">
+       <div aria-hidden="true" class="chron-dot">
        </div>
        <div class="chron-date">
         15 September 2021
@@ -2738,52 +2345,9 @@ IMPRESSION: No evidence of disease recurrence. Continue routine surveillance.</p
          CT Chest/Abdomen/Pelvis - post-treatment baseline
         </span>
        </div>
-       <div class="chron-card" style="border-left: 4px solid #4DB6AC; background: linear-gradient(90deg, #E0F2F1 0%, white 10%);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-         <span style="background: #B2DFDB; color: #00695C; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border: 1px solid #4DB6AC;">
-          No active cancer
-         </span>
-         <h3 class="chron-title" style="margin: 0;">
-          CT Chest/Abdomen/Pelvis - post-treatment baseline
-         </h3>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #E0F2F1; border-left: 3px solid #4DB6AC;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #B2DFDB; color: #00695C; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #4DB6AC;">
-            No active cancer
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #00695C; margin-bottom: 4px;">
-            Breast
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Post-operative changes left breast. No residual tumour.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #E0F2F1; border-left: 3px solid #4DB6AC;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #B2DFDB; color: #00695C; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #4DB6AC;">
-            No active cancer
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #00695C; margin-bottom: 4px;">
-            Liver
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            No hepatic metastases. Benign cyst unchanged.
-           </div>
-          </div>
-         </div>
-        </div>
-        <details style="margin-top:12px;">
-         <summary>
-          View Original Report
-         </summary>
-         <pre>CLINICAL INDICATION: Breast cancer post adjuvant chemotherapy, baseline for surveillance.
+       <div class="chron-card"><h3 class="chron-title">CT Chest/Abdomen/Pelvis - post-treatment baseline</h3><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Study context</strong><br>CLINICAL INDICATION: Breast cancer post adjuvant chemotherapy, baseline for surveillance.<br><br>TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.<br><br>COMPARISON: CT 25/03/2021</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Extracted findings</strong><br>- Post-surgical changes left breast, no residual tumour<br>- Left axilla: post-treatment changes, no suspicious lymphadenopathy<br>- Lungs clear<br>- Liver: simple cyst unchanged, no metastases<br>- No bone metastases</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Radiologist's reported impression</strong><br>Post-treatment baseline. No evidence of recurrent or metastatic disease.</div><details><summary>View Original Report · synthetic source evidence</summary><pre>CLINICAL INDICATION: Breast cancer post adjuvant chemotherapy, baseline for surveillance.
+
+TECHNIQUE: Contrast-enhanced CT chest, abdomen and pelvis.
 
 COMPARISON: CT 25/03/2021
 
@@ -2801,7 +2365,7 @@ IMPRESSION: Post-treatment baseline. No evidence of recurrent or metastatic dise
       <div class="chron-divider">
       </div>
       <div class="chron-item" data-scan-date="2021-03-25">
-       <div aria-hidden="true" class="chron-dot" style="background: #BA68C8;">
+       <div aria-hidden="true" class="chron-dot">
        </div>
        <div class="chron-date">
         25 March 2021
@@ -2809,67 +2373,7 @@ IMPRESSION: Post-treatment baseline. No evidence of recurrent or metastatic dise
          CT Chest/Abdomen/Pelvis - staging
         </span>
        </div>
-       <div class="chron-card" style="border-left: 4px solid #BA68C8; background: linear-gradient(90deg, #F3E5F5 0%, white 10%);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-         <span style="background: #E1BEE7; color: #6A1B9A; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border: 1px solid #BA68C8;">
-          Baseline / cancer present
-         </span>
-         <h3 class="chron-title" style="margin: 0;">
-          CT Chest/Abdomen/Pelvis - staging
-         </h3>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;">
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F3E5F5; border-left: 3px solid #BA68C8;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #E1BEE7; color: #6A1B9A; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #BA68C8;">
-            Baseline / cancer present
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #6A1B9A; margin-bottom: 4px;">
-            Liver
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            No hepatic metastases. Simple cyst segment II, 8mm, benign.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F3E5F5; border-left: 3px solid #BA68C8;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #E1BEE7; color: #6A1B9A; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #BA68C8;">
-            Baseline / cancer present
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #6A1B9A; margin-bottom: 4px;">
-            Lung
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            Lungs clear. No pulmonary nodules.
-           </div>
-          </div>
-         </div>
-         <div style="display: flex; align-items: start; gap: 12px; padding: 10px; background: #F3E5F5; border-left: 3px solid #BA68C8;">
-          <div style="flex-shrink: 0;">
-           <span style="background: #E1BEE7; color: #6A1B9A; padding: 3px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border: 1px solid #BA68C8;">
-            Baseline / cancer present
-           </span>
-          </div>
-          <div style="flex: 1;">
-           <div style="font-weight: 600; color: #6A1B9A; margin-bottom: 4px;">
-            Bone
-           </div>
-           <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
-            No suspicious bone lesions. Degenerative changes lumbar spine.
-           </div>
-          </div>
-         </div>
-        </div>
-        <details style="margin-top:12px;">
-         <summary>
-          View Original Report
-         </summary>
-         <pre>CLINICAL INDICATION: Newly diagnosed breast cancer, staging CT.
+       <div class="chron-card"><h3 class="chron-title">CT Chest/Abdomen/Pelvis - staging</h3><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Study context</strong><br>CLINICAL INDICATION: Newly diagnosed breast cancer, staging CT.<br><br>TECHNIQUE: CT chest, abdomen and pelvis with IV contrast.</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Extracted findings</strong><br>CHEST: Left breast lesion noted (known primary). Left axillary lymph node 12mm (biopsy planned). Lungs clear, no pulmonary nodules. No mediastinal lymphadenopathy. No pleural effusion.<br><br>ABDOMEN: Liver - Simple cyst segment II, 8mm, benign. No suspicious hepatic lesions. Spleen, pancreas, adrenals, kidneys - unremarkable.<br><br>PELVIS: Bladder, uterus, ovaries - normal for age. No pelvic lymphadenopathy.<br><br>BONES: Degenerative changes lumbar spine L4/5. No suspicious bone lesions.</div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Radiologist's reported impression</strong><br>1. Left breast primary with suspicious left axillary node<br>2. No evidence of distant metastatic disease<br>3.</div><details><summary>View Original Report · synthetic source evidence</summary><pre>CLINICAL INDICATION: Newly diagnosed breast cancer, staging CT.
 
 TECHNIQUE: CT chest, abdomen and pelvis with IV contrast.
 
@@ -2885,7 +2389,7 @@ BONES: Degenerative changes lumbar spine L4/5. No suspicious bone lesions.
 IMPRESSION:
 1. Left breast primary with suspicious left axillary node
 2. No evidence of distant metastatic disease
-3. Suitable for curative treatment</pre>
+3. </pre>
         </details>
        </div>
       </div>
@@ -2900,7 +2404,7 @@ IMPRESSION:
        Pathology Summary
       </div>
       <p style="margin: 0; font-size: 0.95rem; line-height: 1.7; color: #1E3A5F;">
-       The patient's breast cancer is estrogen receptor (ER) positive and progesterone receptor (PR) positive, with varying levels of positivity across different time points, ranging from 6 to 8. The HER2 receptor status is consistently negative, with some variability in staining intensity. The Ki67 proliferation index shows an increase over time, rising from 25% at initial diagnosis to 38% at the time of metastasis.
+       The patient's breast cancer is estrogen receptor (ER) positive and progesterone receptor (PR) positive, with varying levels of positivity across different time points, ranging from 5 to 8. The HER2 receptor status is consistently negative, with some variability in staining intensity. The Ki67 proliferation index shows an increase over time, rising from 25% at initial diagnosis to 38% at the time of metastasis.
       </p>
      </div>
      <div class="csd-chron" data-chron-order="desc">
@@ -2946,7 +2450,7 @@ IMPRESSION:
           </strong>
          </span>
         </div>
-        <details style="margin-top:8px;">
+        <div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Expanded extracted pathology fields</strong><br>Tumour extent in core: 8 mm · ER 70% · PR 10% · HER2 IHC 1+, negative; HER2-low (derived) · ISH not performed · pM1 · T/N not reassessed · Grade not assigned</div><details style="margin-top:8px;">
          <summary>
           View Original Report
          </summary>
@@ -2964,7 +2468,10 @@ Mammaglobin: Positive
 CK7: Positive
 CK20: Negative
 
-COMMENT: Immunoprofile confirms metastatic breast carcinoma. Ki-67 increase and PR reduction suggest biological evolution and may indicate developing endocrine resistance.</pre>
+COMMENT: Immunoprofile confirms metastatic breast carcinoma. Ki-67 is higher and PR expression lower than in the primary specimen.
+
+ADDITIONAL SYNTHETIC REPORT DETAIL:
+Metastatic tumour spans 8 mm in the submitted core (not whole lesion size). ER 70% moderate/strong staining; PR 10% moderate staining. HER2 IHC 1+: faint incomplete membrane staining in 30% of tumour cells. ISH not performed. Histologically confirmed distant metastasis (pM1); T and N not reassessed. Grade not assigned on metastatic core.</pre>
         </details>
        </div>
       </div>
@@ -3018,7 +2525,7 @@ COMMENT: Immunoprofile confirms metastatic breast carcinoma. Ki-67 increase and 
           </strong>
          </span>
         </div>
-        <details style="margin-top:8px;">
+        <div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Expanded extracted pathology fields</strong><br>Invasive size: 24 × 19 × 16 mm · Unifocal · Grade 2 (2/2/2) · DCIS 12 mm · ER 95% · PR 80% · HER2 IHC 0, negative; not HER2-low · ISH not performed · pT2 pN1mi · M not assessed · Nodes 1/3 (micrometastasis 1.2 mm; no macrometastases or extranodal extension) · LVI focal · Margins clear, nearest 8 mm deep</div><details style="margin-top:8px;">
          <summary>
           View Original Report
          </summary>
@@ -3040,7 +2547,10 @@ Oestrogen receptor: Positive (Allred 8/8)
 Progesterone receptor: Positive (Allred 7/8)
 HER2: Negative (0)
 Ki-67: 22%
-Oncotype DX Recurrence Score: 18 (intermediate risk)</pre>
+Oncotype DX Recurrence Score: 18 (intermediate risk)
+
+ADDITIONAL SYNTHETIC REPORT DETAIL:
+Single invasive focus 24 × 19 × 16 mm. Nottingham scores 2/2/2, grade 2. Associated intermediate-grade DCIS spans 12 mm. ER 95%, strong; PR 80%, moderate. HER2 IHC 0; ISH not performed. Three sentinel nodes examined, one micrometastasis (1.2 mm), zero macrometastases, no extranodal extension. Distant stage not assessed in this specimen.</pre>
         </details>
        </div>
       </div>
@@ -3094,7 +2604,7 @@ Oncotype DX Recurrence Score: 18 (intermediate risk)</pre>
           </strong>
          </span>
         </div>
-        <details style="margin-top:8px;">
+        <div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Expanded extracted pathology fields</strong><br>Invasive extent in core: 9 mm (not definitive size) · Grade 2 (2/2/2) · ER &gt;95% · PR 60% · HER2 IHC 1+, negative; HER2-low (derived) · ISH not performed · T/N/M not assigned · Nodes/margins not sampled · No DCIS or LVI identified in cores</div><details style="margin-top:8px;">
          <summary>
           View Original Report
          </summary>
@@ -3111,10 +2621,13 @@ MICROSCOPIC: Sections show invasive ductal carcinoma with the following features
 IMMUNOHISTOCHEMISTRY:
 Oestrogen receptor: Positive (Allred score 8/8, &gt;95% nuclei, strong intensity)
 Progesterone receptor: Positive (Allred score 6/8, 60% nuclei, moderate intensity)
-HER2: Negative (IHC 1+, incomplete membrane staining &lt;10% cells)
+HER2: Negative (IHC 1+, faint incomplete membrane staining in 30% of cells)
 Ki-67: 25% (intermediate proliferation index)
 
-DIAGNOSIS: Invasive ductal carcinoma, no special type, Grade 2, ER+/PR+/HER2-</pre>
+DIAGNOSIS: Invasive ductal carcinoma, no special type, Grade 2, ER+/PR+/HER2-
+
+ADDITIONAL SYNTHETIC REPORT DETAIL:
+Invasive carcinoma spans 9 mm in core tissue; definitive tumour size and focality cannot be assessed. No DCIS or lymphovascular invasion identified in the sampled cores. Nodes and margins not sampled. T, N and M not assigned on core biopsy. ISH not performed.</pre>
         </details>
        </div>
       </div>
@@ -3249,7 +2762,7 @@ COMPLICATIONS: None</pre>
        The patient has undergone a total of 5 lines of therapy. They initially received curative treatment with ddAC-T and Letrozole as an adjuvant regimen, followed by palliative treatment with Paclitaxel, Letrozole, and most recently, Ribociclib and Fulvestrant as a second-line palliative regimen. The treatment intent has shifted from curative to palliative over time.
       </p>
      </div>
-     <h3 style="margin: 24px 0 12px 0; font-size: 0.9rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">
+<div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Chemocare performance status history (structured synthetic records)</strong><br>04 November 2024: ECOG 1<br>04 March 2024: ECOG 1<br>11 September 2023: ECOG 1<br>01 November 2021: ECOG 0<br>14 June 2021: ECOG 0</div>     <h3 style="margin: 24px 0 12px 0; font-size: 0.9rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">
       Treatment Lines
      </h3>
      <div class="csd-chron" data-chron-order="desc">
@@ -3266,7 +2779,7 @@ COMPLICATIONS: None</pre>
          </h3>
          <div class="chron-meta">
           Class: CDK4/6 inhibitor + SERD • Intent: palliative
-         </div>
+         </div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Chemocare · structured assessment</strong><br>ECOG performance status: 1 · 04 November 2024 · synthetic record</div>
          <p class="chron-text">
           <strong>
            Schedule:
@@ -3301,7 +2814,7 @@ RATIONALE: Progression on AI monotherapy. CDK4/6 inhibitor not previously used. 
          </h3>
          <div class="chron-meta">
           Class: Aromatase inhibitor • Intent: palliative
-         </div>
+         </div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Chemocare · structured assessment</strong><br>ECOG performance status: 1 · 04 March 2024 · synthetic record</div>
          <p class="chron-text">
           <strong>
            Schedule:
@@ -3336,7 +2849,7 @@ RATIONALE: Excellent response to chemotherapy. ER+ disease suitable for endocrin
          </h3>
          <div class="chron-meta">
           Class: Taxane • Intent: palliative
-         </div>
+         </div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Chemocare · structured assessment</strong><br>ECOG performance status: 1 · 11 September 2023 · synthetic record</div>
          <p class="chron-text">
           <strong>
            Schedule:
@@ -3372,7 +2885,7 @@ RATIONALE: Metastatic recurrence with visceral disease. Taxane rechallenge appro
          </h3>
          <div class="chron-meta">
           Class: Aromatase inhibitor • Intent: curative
-         </div>
+         </div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Chemocare · structured assessment</strong><br>ECOG performance status: 0 · 01 November 2021 · synthetic record</div>
          <p class="chron-text">
           <strong>
            Schedule:
@@ -3408,7 +2921,7 @@ RATIONALE: Post-menopausal, ER+ disease. Extended adjuvant therapy for node-posi
          </h3>
          <div class="chron-meta">
           Class: Anthracycline + Taxane (adjuvant) • Intent: curative
-         </div>
+         </div><div style="background:var(--panel-2);border:1px solid var(--border);padding:12px;margin:12px 0;line-height:1.6"><strong>Chemocare · structured assessment</strong><br>ECOG performance status: 0 · 14 June 2021 · synthetic record</div>
          <p class="chron-text">
           <strong>
            Schedule:
